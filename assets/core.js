@@ -59,6 +59,26 @@ export function submissionKey(submissionId) {
   return `guangdong-survey-submitted:${submissionId}`;
 }
 
+export function buildMailtoUrl(answers, destination, meta) {
+  const lines = [
+    `提交时间：${meta.submittedAt}`,
+    `页面地址：${meta.pageUrl}`,
+    '',
+    ...Object.entries(FIELD_LABELS).map(([key, label]) => {
+      const value = Array.isArray(answers[key])
+        ? answers[key].join('、')
+        : String(answers[key] ?? '');
+      return `${label}：${value}`;
+    })
+  ];
+
+  const subject = '广东主题调查问卷｜问卷答复';
+  const body = lines.join('\n');
+  return `mailto:${encodeURIComponent(destination)}?subject=${encodeURIComponent(
+    subject
+  )}&body=${encodeURIComponent(body)}`;
+}
+
 export function buildSubmissionPayload(answers, config, meta) {
   const payload = {
     _subject: '广东主题调查问卷｜新回复',

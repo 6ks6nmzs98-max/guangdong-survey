@@ -9,6 +9,9 @@ export default defineConfig({
     channel: 'chrome',
     headless: true,
     locale: 'zh-CN',
+    launchOptions: {
+      args: ['--disable-ipv6']
+    },
     viewport: { width: 390, height: 844 }
   },
   webServer: {

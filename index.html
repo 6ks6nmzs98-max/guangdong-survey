@@ -89,6 +89,23 @@
         </form>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 
+        <section class="delivery-fallback" id="mail-fallback" data-testid="mail-fallback" hidden>
+          <p class="section-kicker">备用提交方式</p>
+          <h3>自动投递暂时不可用</h3>
+          <p>
+            问卷内容已完整保留。你可以直接重试，或通过邮箱发送答案；打开邮件后确认发送即可。
+          </p>
+          <div class="fallback-actions">
+            <a class="submit-button" id="mail-send-link" href="mailto:2232240171@qq.com"
+              >用邮箱发送答案</a
+            >
+            <button class="secondary-button" id="retry-button" type="button">重新提交</button>
+            <button class="secondary-button" id="copy-answer-button" type="button">
+              复制答案
+            </button>
+          </div>
+        </section>
+
         <section class="success-panel" id="success-panel" data-testid="success-panel" hidden>
           <p class="success-mark" aria-hidden="true">粤</p>
           <p class="section-kicker">已收到</p>

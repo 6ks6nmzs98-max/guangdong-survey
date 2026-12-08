@@ -1,4 +1,5 @@
 import {
+  buildMailtoUrl,
   buildSubmissionPayload,
   normalizeAnswers,
   submissionKey,
@@ -18,6 +19,10 @@ const formStatus = document.querySelector('#form-status');
 const successPanel = document.querySelector('#success-panel');
 const successMessage = document.querySelector('#success-message');
 const restartButton = document.querySelector('#restart-button');
+const mailFallback = document.querySelector('#mail-fallback');
+const mailSendLink = document.querySelector('#mail-send-link');
+const retryButton = document.querySelector('#retry-button');
+const copyAnswerButton = document.querySelector('#copy-answer-button');
 const submitButton = form.querySelector('.submit-button');
 
 const state = {
@@ -37,6 +42,8 @@ form.addEventListener('change', handleFormChange);
 form.addEventListener('input', handleTextInput);
 form.addEventListener('submit', handleSubmit);
 restartButton.addEventListener('click', restartSurvey);
+retryButton.addEventListener('click', retrySubmission);
+copyAnswerButton.addEventListener('click', copyAnswerSummary);
 
 function getSubmissionId() {
   const storedId = sessionStorage.getItem(SESSION_ID_KEY);
@@ -311,17 +318,19 @@ async function handleSubmit(event) {
   }
 
   clearMissingQuestionState();
+  mailFallback.hidden = true;
   setPending(true);
   setStatus('正在提交，请稍候…', 'notice');
 
-  const payload = buildSubmissionPayload(answers, formConfig, {
+  const meta = {
     submittedAt: new Intl.DateTimeFormat('zh-CN', {
       dateStyle: 'medium',
       timeStyle: 'medium'
     }).format(new Date()),
     submissionId: state.submissionId,
     pageUrl: window.location.href.split('#')[0]
-  });
+  };
+  const payload = buildSubmissionPayload(answers, formConfig, meta);
   payload._honey = form.elements.namedItem('_honey').value;
 
   if (payload._honey) {
@@ -345,13 +354,15 @@ async function handleSubmit(event) {
 
     sessionStorage.setItem(submissionKey(state.submissionId), '1');
     localStorage.removeItem(DRAFT_KEY);
+    mailFallback.hidden = true;
     setStatus('提交成功，谢谢你的参与。', 'success');
     showSuccess('你的答案已经提交成功。每一份认真回答，都会让这份调查更有温度。');
     window.scrollTo({ top: successPanel.offsetTop - 24, behavior: 'smooth' });
   } catch (error) {
     console.error(error);
     setPending(false);
-    setStatus('提交失败，请检查网络后重试。你的答案已保留。', 'error');
+    showMailFallback(answers, meta);
+    setStatus('自动投递暂时不可用。你的答案已保留，请选择邮件发送或重新提交。', 'notice');
   }
 }
 
@@ -370,10 +381,33 @@ function restartSurvey() {
   form.reset();
   form.hidden = false;
   successPanel.hidden = true;
+  mailFallback.hidden = true;
   clearMissingQuestionState();
   setStatus('', '');
   updateProgress();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showMailFallback(answers, meta) {
+  mailSendLink.href = buildMailtoUrl(answers, formConfig.formEmail, meta);
+  mailFallback.hidden = false;
+  mailFallback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function retrySubmission() {
+  mailFallback.hidden = true;
+  form.requestSubmit();
+}
+
+async function copyAnswerSummary() {
+  const body = decodeURIComponent(mailSendLink.href.split('&body=')[1] ?? '');
+
+  try {
+    await navigator.clipboard.writeText(body);
+    setStatus('答案已复制，可以粘贴到邮件中发送。', 'success');
+  } catch {
+    setStatus('复制失败，请点击“用邮箱发送答案”直接发送。', 'notice');
+  }
 }
 
 function markMissingQuestions(missing) {
