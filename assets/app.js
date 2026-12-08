@@ -44,6 +44,9 @@ form.addEventListener('submit', handleSubmit);
 restartButton.addEventListener('click', restartSurvey);
 retryButton.addEventListener('click', retrySubmission);
 copyAnswerButton.addEventListener('click', copyAnswerSummary);
+mailSendLink.addEventListener('click', () => {
+  setStatus('已打开邮件应用，请确认收件人并点击发送。', 'notice');
+});
 
 function getSubmissionId() {
   const storedId = sessionStorage.getItem(SESSION_ID_KEY);
@@ -339,14 +342,23 @@ async function handleSubmit(event) {
   }
 
   try {
-    const response = await fetch(formConfig.formEndpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10_000);
+    let response;
+
+    try {
+      response = await fetch(formConfig.formEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+    } finally {
+      window.clearTimeout(timeout);
+    }
 
     if (!response.ok) {
       throw new Error(`Submission failed with ${response.status}`);
