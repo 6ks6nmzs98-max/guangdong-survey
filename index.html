@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一份关于广东城市、饮食、文化与旅行的匿名调查问卷，约 3 分钟完成。"
+    />
+    <meta name="theme-color" content="#b7352d" />
+    <title>说说你心中的广东｜广东主题调查问卷</title>
+    <link rel="preload" as="image" href="assets/guangdong.jpg" />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#survey">直接开始填写</a>
+
+    <header class="site-header">
+      <div class="header-media" aria-hidden="true"></div>
+      <div class="header-inner">
+        <p class="eyebrow">广东主题调查</p>
+        <h1>说说你心中的广东</h1>
+        <p class="header-copy">
+          从一顿早茶到一条老街，从城市节奏到海边风景。用几分钟，留下你的观察。
+        </p>
+        <ul class="survey-facts" aria-label="问卷信息">
+          <li><strong>12</strong><span>道题</span></li>
+          <li><strong>≈3</strong><span>分钟</span></li>
+          <li><strong>匿名</strong><span>填写</span></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <aside class="intro-panel" aria-labelledby="intro-title">
+        <p class="section-kicker">关于这份问卷</p>
+        <h2 id="intro-title">你的感受，会被认真看见。</h2>
+        <p>
+          问卷用于了解大家对广东城市、饮食、文化和旅行的真实印象。没有标准答案，也不需要留下姓名或联系方式。
+        </p>
+        <dl class="privacy-list">
+          <div>
+            <dt>匿名</dt>
+            <dd>不收集姓名、电话或身份证信息</dd>
+          </div>
+          <div>
+            <dt>用途</dt>
+            <dd>仅用于整理广东主题调查结果</dd>
+          </div>
+          <div>
+            <dt>保存</dt>
+            <dd>草稿只保存在当前浏览器中</dd>
+          </div>
+        </dl>
+        <p class="intro-note">带 <span aria-hidden="true">*</span> 的题目为必答题。</p>
+      </aside>
+
+      <section class="survey-panel" aria-labelledby="survey-title" id="survey">
+        <div class="survey-topline">
+          <div>
+            <p class="section-kicker">调查问卷</p>
+            <h2 id="survey-title">广东印象小调查</h2>
+          </div>
+          <p class="progress-copy" id="progress-copy" aria-live="polite">已完成 0 / 12</p>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <form id="survey-form" novalidate>
+          <div id="questions"></div>
+          <input
+            class="honeypot"
+            type="text"
+            name="_honey"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <div class="submit-area">
+            <p class="submit-note">提交后，答案会发送给问卷发起者，页面不会公开展示答案。</p>
+            <button class="submit-button" type="submit">
+              <span>提交问卷</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+        <section class="success-panel" id="success-panel" data-testid="success-panel" hidden>
+          <p class="success-mark" aria-hidden="true">粤</p>
+          <p class="section-kicker">已收到</p>
+          <h2>谢谢你留下这份广东印象。</h2>
+          <p id="success-message">你的答案已经提交成功。每一份认真回答，都会让这份调查更有温度。</p>
+          <button class="text-button" id="restart-button" type="button">重新填写一份</button>
+        </section>
+
+        <noscript>
+          <p class="form-status">
+            这份问卷需要启用 JavaScript 才能填写和提交。请更换浏览器或开启 JavaScript 后重试。
+          </p>
+        </noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>广东主题调查问卷</p>
+      <p>
+        <a href="poster.html" target="_blank" rel="noreferrer">打印扫码海报</a>
+        · 照片来源与许可信息见 <a href="assets/ATTRIBUTIONS.md">图片说明</a>。
+      </p>
+    </footer>
+
+    <script type="module" src="assets/app.js"></script>
+  </body>
+</html>

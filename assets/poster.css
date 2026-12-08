@@ -1,0 +1,179 @@
+:root {
+  --paper: #f6f1e8;
+  --ink: #1d2a2a;
+  --canton: #b7352d;
+  --teal: #126b68;
+  --line: #d6d0c2;
+  --font-sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #dcd8cf;
+  font-family: var(--font-sans);
+}
+
+.poster {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  padding: 13mm 15mm 11mm;
+  margin: 14mm auto;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  background:
+    linear-gradient(90deg, transparent 0 67%, rgb(18 107 104 / 6%) 67% 100%),
+    var(--paper);
+  box-shadow: 0 12px 42px rgb(31 38 36 / 16%);
+}
+
+.poster::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9mm;
+  height: 100%;
+  content: "";
+  background: var(--canton);
+}
+
+.poster-photo {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: 31%;
+  height: 68%;
+  background:
+    linear-gradient(180deg, rgb(18 38 36 / 8%), rgb(18 38 36 / 62%)),
+    url("guangdong.jpg") center / cover no-repeat;
+  clip-path: polygon(19% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.poster-topline,
+.poster-copy,
+.qr-panel,
+.poster-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.poster-topline {
+  padding: 0 0 8mm 3mm;
+  display: flex;
+  justify-content: space-between;
+  gap: 12mm;
+  color: var(--teal);
+  border-bottom: 1px solid var(--line);
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.poster-copy {
+  width: 69%;
+  padding: 26mm 0 0 3mm;
+}
+
+.poster-kicker {
+  margin: 0;
+  color: var(--canton);
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.poster-copy h1 {
+  margin: 7mm 0 0;
+  font-family: var(--font-serif);
+  font-size: 45pt;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.poster-lead {
+  max-width: 118mm;
+  margin: 9mm 0 0;
+  color: #58635f;
+  font-size: 13pt;
+  line-height: 1.8;
+}
+
+.qr-panel {
+  width: 78mm;
+  margin: 0 0 9mm auto;
+  padding: 7mm;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-radius: 3mm;
+  text-align: center;
+  box-shadow: 0 5mm 14mm rgb(35 45 43 / 9%);
+}
+
+.qr-panel > p:first-child {
+  margin: 0 0 4mm;
+  color: var(--teal);
+  font-family: var(--font-serif);
+  font-size: 13pt;
+  font-weight: 700;
+}
+
+.qr-image {
+  display: block;
+  width: 60mm;
+  height: 60mm;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.public-url {
+  margin: 4mm 0 0;
+  color: #66726e;
+  font-size: 6.8pt;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.poster-footer {
+  padding: 5mm 0 0 3mm;
+  display: flex;
+  justify-content: space-between;
+  gap: 8mm;
+  color: #67726f;
+  border-top: 1px solid var(--line);
+  font-size: 8pt;
+}
+
+.print-hint {
+  margin: 0 0 12mm;
+  color: #59635f;
+  font-size: 12px;
+  text-align: center;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .poster {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .print-hint {
+    display: none;
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>广东主题调查问卷｜扫码海报</title>
+    <link rel="stylesheet" href="assets/poster.css" />
+  </head>
+  <body>
+    <main class="poster">
+      <div class="poster-photo" aria-hidden="true"></div>
+      <div class="poster-topline">
+        <span>GUANGDONG SURVEY</span>
+        <span>匿名填写 · 约 3 分钟</span>
+      </div>
+
+      <section class="poster-copy">
+        <p class="poster-kicker">广东主题调查</p>
+        <h1>说说你<br />心中的广东</h1>
+        <p class="poster-lead">
+          从一顿早茶到一条老街，从城市节奏到海边风景。扫码留下你的观察。
+        </p>
+      </section>
+
+      <section class="qr-panel" aria-labelledby="scan-title">
+        <p id="scan-title">扫码填写问卷</p>
+        <img
+          class="qr-image"
+          src="qr.png"
+          width="1200"
+          height="1200"
+          alt="广东主题调查问卷二维码"
+        />
+        <p class="public-url" id="public-url">正在读取问卷地址…</p>
+      </section>
+
+      <footer class="poster-footer">
+        <span>12 道题</span>
+        <span>不收集姓名和联系方式</span>
+        <span>感谢你的参与</span>
+      </footer>
+    </main>
+
+    <p class="print-hint">按 Ctrl/Cmd + P 打印，页面已按 A4 尺寸设置。</p>
+    <script type="module" src="assets/poster.js"></script>
+  </body>
+</html>

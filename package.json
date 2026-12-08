@@ -1,0 +1,16 @@
+{
+  "name": "guangdong-survey",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:e2e": "playwright test --reporter=line",
+    "serve": "npx http-server . -p 4173 -c-1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "http-server": "^14.1.1",
+    "qrcode": "^1.5.4"
+  }
+}
